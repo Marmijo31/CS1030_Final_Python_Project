@@ -22,3 +22,29 @@ def get_client_info():
     ages.append(int(input("Age: ")))
 
 get_client_info()
+
+def calculate_bmi(weight, height):
+    bmi = (weight / (height ** 2)) * 703
+    return round(bmi, 2)
+
+def get_category(bmi):
+    for category, (lower, upper) in reference_bmi.items():
+        if lower <= bmi < upper:
+            return category
+
+for i in range(len(names)):
+    bmi = calculate_bmi(weights[i], heights[i])
+    bmi_results.append(bmi)
+    category = get_category(bmi)
+    bmi_categories.append(category)
+
+    print(f"\n{names[i]}, your BMI is {bmi_results[i]}. You are categorized as: {bmi_categories[i]}.")
+    print("")
+    print("Reference ranges:")
+    for name, (low, high) in reference_bmi.items():
+        if low == 0:
+            print(f"  {name}: below {high}")
+        elif high == float("inf"):
+            print(f"  {name}: {low} and above")
+        else:
+            print(f"  {name}: {low}-{high}")
