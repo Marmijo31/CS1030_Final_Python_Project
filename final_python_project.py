@@ -11,6 +11,7 @@ reference_bmi = {
     "Underweight": (0, 18.5),
     "Healthy": (18.5, 25),
     "Overweight": (25, 30),
+    #inf is used to represent infinity, so the upper limit for "Obese" is set to infinity
     "Obese": (30, float("inf"))
 }
 
@@ -25,13 +26,14 @@ get_client_info()
 
 def calculate_bmi(weight, height):
     bmi = (weight / (height ** 2)) * 703
+    #rounds the bmi to 2 decimal places
     return round(bmi, 2)
 
 def get_category(bmi):
     for category, (lower, upper) in reference_bmi.items():
         if lower <= bmi < upper:
             return category
-
+#range is used to loop through the length of the names list, which is the same as the length of the weights and heights lists. This allows us to calculate the BMI for each client and store the results in the bmi_results list. We also get the category for each BMI and store it in the bmi_categories list. 
 for i in range(len(names)):
     bmi = calculate_bmi(weights[i], heights[i])
     bmi_results.append(bmi)
