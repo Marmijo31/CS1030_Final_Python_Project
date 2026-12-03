@@ -7,11 +7,11 @@ ages = []
 bmi_results = []
 bmi_categories = [] 
 
+ #inf is used to represent infinity, so the upper limit for "Obese" is set to infinity
 reference_bmi = {
     "Underweight": (0, 18.5),
     "Healthy": (18.5, 25),
     "Overweight": (25, 30),
-    #inf is used to represent infinity, so the upper limit for "Obese" is set to infinity
     "Obese": (30, float("inf"))
 }
 
