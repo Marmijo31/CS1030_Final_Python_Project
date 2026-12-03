@@ -29,15 +29,18 @@ def calculate_bmi(weight, height):
     #rounds the bmi to 2 decimal places
     return round(bmi, 2)
 
+#this function takes in a BMI value and returns the corresponding category based on the reference ranges defined in the reference_bmi dictionary. It uses if-elif statements to check which range the BMI falls into and returns the appropriate category as a string.
 def get_category(bmi):
-    if bmi < 18.5:
-        return "Underweight"
-    elif bmi < 25:
-        return "Healthy"
-    elif bmi < 30:
-        return "Overweight"
-    else:
-        return "Obese"
+    for bmi in bmi_categories:
+        if bmi < 18.5:
+            return "Underweight"
+        elif bmi < 25:
+            return "Healthy"
+        elif bmi < 30:
+            return "Overweight"
+        else:
+            return "Obese"
+
 #range is used to loop through the length of the names list, which is the same as the length of the weights and heights lists. This allows us to calculate the BMI for each client and store the results in the bmi_results list. We also get the category for each BMI and store it in the bmi_categories list. 
 for i in range(len(names)):
     bmi = calculate_bmi(weights[i], heights[i])
@@ -48,7 +51,7 @@ for i in range(len(names)):
     print(f"\n{names[i]}, your BMI is {bmi_results[i]}. You are categorized as: {bmi_categories[i]}.")
     print("")
     print("Reference ranges:")
-    print("  Underweight: below 18.5")
-    print("  Healthy: 18.5-24.9")
-    print("  Overweight: 25-29.9")
-    print("  Obese: 30 and above")
+    print("Underweight: below 18.5")
+    print("Healthy: 18.5-24.9")
+    print("Overweight: 25-29.9")
+    print("Obese: 30 and above")
